@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — TaskFlow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- ── Sidebar ──────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">✓</div>
+        <span class="logo-text">TaskFlow</span>
+      </div>
+
+      <div class="sidebar-label">Views</div>
+      <button class="nav-item active" id="nav-all"       onclick="filterTasks('all',       this)">📋 All Tasks    <span class="badge" id="badge-all">0</span></button>
+      <button class="nav-item"        id="nav-pending"   onclick="filterTasks('pending',   this)">🕐 Pending      <span class="badge" id="badge-pending">0</span></button>
+      <button class="nav-item"        id="nav-in-progress" onclick="filterTasks('in-progress', this)">🔄 In Progress  <span class="badge" id="badge-progress">0</span></button>
+      <button class="nav-item"        id="nav-completed" onclick="filterTasks('completed', this)">✅ Completed    <span class="badge" id="badge-done">0</span></button>
+
+      <div class="sidebar-bottom">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">?</div>
+          <div>
+            <div class="user-name"  id="userName">—</div>
+            <div class="user-email" id="userEmail">—</div>
+          </div>
+        </div>
+        <button class="nav-item" onclick="logout()">🚪 Sign out</button>
+      </div>
+    </aside>
+
+    <!-- ── Main ─────────────────────────────────────────────── -->
+    <main class="main-content">
+
+      <div class="page-header">
+        <div>
+          <div class="page-title" id="pageTitle">All Tasks</div>
+          <div class="page-subtitle" id="pageSubtitle">Loading…</div>
+        </div>
+        <button class="btn btn-primary" style="width:auto" onclick="openModal()">+ New task</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card pending">
+          <div class="stat-label">Pending</div>
+          <div class="stat-value" id="stat-pending">–</div>
+        </div>
+        <div class="stat-card progress">
+          <div class="stat-label">In Progress</div>
+          <div class="stat-value" id="stat-progress">–</div>
+        </div>
+        <div class="stat-card done">
+          <div class="stat-label">Completed</div>
+          <div class="stat-value" id="stat-done">–</div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search tasks…" oninput="handleSearch()" />
+        </div>
+        <select class="filter-select" id="priorityFilter" onchange="applyFilters()">
+          <option value="">All priorities</option>
+          <option value="high">High priority</option>
+          <option value="medium">Medium priority</option>
+          <option value="low">Low priority</option>
+        </select>
+      </div>
+
+      <!-- Task list -->
+      <div class="tasks-container" id="tasksContainer">
+        <div class="empty-state">
+          <div class="empty-icon">⏳</div>
+          <h3>Loading tasks…</h3>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ── Add / Edit Modal ──────────────────────────────────── -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">New task</div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>Title <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="taskTitle" placeholder="What needs to be done?" />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="taskDesc" placeholder="Optional details…"></textarea>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group">
+          <label>Status</label>
+          <select id="taskStatus">
+            <option value="pending">Pending</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Priority</label>
+          <select id="taskPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Due date</label>
+        <input type="date" id="taskDue" />
+      </div>
+
+      <div class="alert alert-error" id="modalAlert"></div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" style="width:auto;min-width:120px" id="saveBtn" onclick="saveTask()">Save task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast container ──────────────────────────────────── -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
